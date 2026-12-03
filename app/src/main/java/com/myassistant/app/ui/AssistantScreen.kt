@@ -1,4 +1,3 @@
-
 package com.myassistant.app.ui
 
 import android.speech.tts.TextToSpeech
