@@ -1,5 +1,7 @@
 package com.myassistant.app.ui
 
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -29,6 +31,33 @@ private val Cyan = Color(0xFF35D7FF)
 @Composable
 fun AssistantScreen() {
     val context = LocalContext.current
+    var ttsReady by remember { mutableStateOf(false) }
+
+val textToSpeech = remember {
+    TextToSpeech(context) { result ->
+        ttsReady = result == TextToSpeech.SUCCESS
+    }
+}
+
+DisposableEffect(textToSpeech) {
+    onDispose {
+        textToSpeech.stop()
+        textToSpeech.shutdown()
+    }
+}
+
+LaunchedEffect(status, ttsReady) {
+    if (ttsReady) {
+        textToSpeech.language = Locale("hi", "IN")
+        textToSpeech.setSpeechRate(0.9f)
+        textToSpeech.speak(
+            status,
+            TextToSpeech.QUEUE_FLUSH,
+            null,
+            "assistant_status"
+        )
+    }
+}
     var status by remember { mutableStateOf("Ready when you are") }
     var heard by remember { mutableStateOf("अपना आदेश बोलने के लिए माइक्रोफोन दबाएँ") }
     var mode by remember { mutableStateOf(AppSettings.getConfirmationMode(context)) }
