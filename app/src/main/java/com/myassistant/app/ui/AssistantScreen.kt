@@ -35,7 +35,7 @@ private val Cyan = Color(0xFF35D7FF)
 fun AssistantScreen() {
     val context = LocalContext.current
 
-    var ttsReady by remember { mutableStateOf(false) }
+ }
 
 val textToSpeech = remember {
     TextToSpeech(context) { result ->
