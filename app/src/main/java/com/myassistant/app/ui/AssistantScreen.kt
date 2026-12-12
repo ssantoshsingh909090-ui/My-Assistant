@@ -1,10 +1,10 @@
 
 package com.myassistant.app.ui
 
-import android.speech.tts.TextToSpeech
-import java.util.Locale
 import android.content.Intent
 import android.speech.RecognizerIntent
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -26,7 +26,6 @@ import com.myassistant.app.AppSettings
 import com.myassistant.app.ConfirmationMode
 import com.myassistant.app.commands.CommandProcessor
 
-
 private val Navy = Color(0xFF07152F)
 private val Blue = Color(0xFF1677FF)
 private val Cyan = Color(0xFF35D7FF)
@@ -35,33 +34,6 @@ private val Cyan = Color(0xFF35D7FF)
 fun AssistantScreen() {
     val context = LocalContext.current
 
- }
-
-val textToSpeech = remember {
-    TextToSpeech(context) { result ->
-        ttsReady = result == TextToSpeech.SUCCESS
-    }
-}
-
-DisposableEffect(textToSpeech) {
-    onDispose {
-        textToSpeech.stop()
-        textToSpeech.shutdown()
-    }
-}
-
-LaunchedEffect(status, ttsReady) {
-    if (ttsReady) {
-        textToSpeech.language = Locale("hi", "IN")
-        textToSpeech.setSpeechRate(0.9f)
-        textToSpeech.speak(
-            status,
-            TextToSpeech.QUEUE_FLUSH,
-            null,
-            "assistant_status"
-        )
-    }
-}
     var status by remember { mutableStateOf("Ready when you are") }
     var heard by remember {
         mutableStateOf("अपना आदेश बोलने के लिए माइक्रोफोन दबाएँ")
@@ -77,7 +49,6 @@ LaunchedEffect(status, ttsReady) {
     var ttsReady by remember { mutableStateOf(false) }
 
     DisposableEffect(context) {
-        var engineReady = false
         val engine = TextToSpeech(context) { result ->
             if (result == TextToSpeech.SUCCESS) {
                 val language = tts?.setLanguage(Locale("hi", "IN"))
@@ -86,6 +57,7 @@ LaunchedEffect(status, ttsReady) {
                     language != TextToSpeech.LANG_NOT_SUPPORTED
             }
         }
+
         tts = engine
 
         onDispose {
@@ -170,6 +142,7 @@ LaunchedEffect(status, ttsReady) {
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 3.sp
             )
+
             Text(
                 "YOUR VOICE. YOUR CONTROL.",
                 color = Cyan,
@@ -223,7 +196,9 @@ LaunchedEffect(status, ttsReady) {
                     Text("YOU SAID", color = Cyan, fontSize = 10.sp)
                     Spacer(Modifier.height(8.dp))
                     Text(heard, color = Color.White, fontSize = 17.sp)
+
                     Spacer(Modifier.height(18.dp))
+
                     Text("ASSISTANT STATUS", color = Cyan, fontSize = 10.sp)
                     Spacer(Modifier.height(8.dp))
                     Text(status, color = Color(0xFFDCEBFF), fontSize = 14.sp)
@@ -263,6 +238,7 @@ LaunchedEffect(status, ttsReady) {
             }
 
             Spacer(Modifier.weight(1f))
+
             Text(
                 "Phase 1 • Voice input • Voice response",
                 color = Color(0xFF91A9C8),
