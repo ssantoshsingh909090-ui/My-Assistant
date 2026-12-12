@@ -5,7 +5,7 @@ import android.speech.tts.TextToSpeech
 import java.util.Locale
 import android.content.Intent
 import android.speech.RecognizerIntent
-import android.speech.tts.TextToSpeech
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.sp
 import com.myassistant.app.AppSettings
 import com.myassistant.app.ConfirmationMode
 import com.myassistant.app.commands.CommandProcessor
-import java.util.Locale
+
 
 private val Navy = Color(0xFF07152F)
 private val Blue = Color(0xFF1677FF)
